@@ -29,10 +29,9 @@ st.set_page_config(page_title=f"{STUDIO} | Concierge", layout="wide")
 st.markdown(
     """
 <style>
-    .stApp { background-color: #0D0D0F; color: #F2F2F5; }
     .source-card {
         background-color: #16161A; border: 1px solid #2A2A32; border-left: 3px solid #C9A96E;
-        border-radius: 6px; padding: 14px 16px; margin: 8px 0 10px 0;
+        border-radius: 6px; padding: 14px 16px; margin: 8px 0 10px 0; color: #D9D9DE;
     }
     .source-title { color: #C9A96E; font-weight: 600; font-size: 0.95rem; margin-bottom: 4px; }
     .source-meta { color: #8E8E98; font-size: 0.78rem; margin-top: 6px; }

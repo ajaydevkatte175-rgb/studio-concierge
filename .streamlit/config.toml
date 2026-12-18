@@ -1,0 +1,12 @@
+# The page is designed dark. Setting the theme here (instead of only painting the
+# background with CSS) keeps buttons, labels and inputs readable when the visitor's
+# browser is in light mode.
+[theme]
+base = "dark"
+primaryColor = "#C9A96E"
+backgroundColor = "#0D0D0F"
+secondaryBackgroundColor = "#16161A"
+textColor = "#F2F2F5"
+
+[browser]
+gatherUsageStats = false
