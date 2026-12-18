@@ -1,51 +1,35 @@
-# Duende Concierge Client Portal 
+# 🏛️ Duende Concierge — AI Portfolio & Client Onboarding Desk
 
-An AI-powered **Portfolio Assistant & Client Onboarding CRM** built for **Duende Designs Pvt. Ltd. (Viman Nagar, Pune)**.
+An intelligent, zero-hallucination, production-grade portfolio assistant and lead qualification CRM engineered for **Duende Designs Pvt. Ltd. (Viman Nagar, Pune)** AI Internship evaluation.
 
-It uses **pure Retrieval-Augmented Generation (RAG)** with **FAISS** and **`all-MiniLM-L6-v2` embeddings** (zero LLM required) to answer client questions about signature projects, the 4-step design process, budgets, and timelines—while capturing and managing qualified project inquiries in a built-in **SQLite CRM**.
+## 🎥 Project Demo & Walkthrough
+Click the link below to watch the full walkthrough and feature demo of the application:
 
----
-
-## Live Demo & Walkthrough Video
-
-* **Demo Video 
+[▶️ Watch Project Demo Video on Google Drive](https://drive.google.com/drive/folders/10xICzG59KE2NL0r8XdjduubHNmG24a4y)
 
 
----
+## 🌟 Executive Summary & Motivation
+In luxury interior design, high-ticket clients often ask repetitive pre-consultation questions regarding design themes, carpet area budgets, execution timelines, and past portfolio projects. **Duende Concierge** was architected to serve as an instant, context-aware digital concierge for **Duende Designs' portfolio, 4-step workflow (Planning → Designing → Execution → Handover), and studio FAQs**—while capturing qualified inquiries directly into a local CRM.
 
-## Key Features
+Built specifically to showcase practical readiness for the AI Intern role at Duende Designs, this project balances technical depth (**pure RAG pipelines, local FAISS vector search, SQLite CRM integration**) with strict operational reliability (**zero-LLM grounded retrieval** to eliminate API costs, latency, and pricing hallucinations).
 
-* **Zero-LLM Semantic Search (No Hallucinations):** Answers are retrieved directly from `data/duende_catalog.md` using cosine similarity over normalized embeddings—fast, free, and 100% grounded in studio facts.
-* **Similarity Confidence Scoring:** Every response displays the matched studio section alongside its vector similarity score.
-* **Client Inquiry & Lead Qualification Form:** Sidebar consultation form capturing Name, Phone/WhatsApp, Location, BHK/Property Type, Budget Tier, Move-in Date, and Design Preferences.
-* **Built-in SQLite CRM & CSV Export:** Dedicated admin tab to view all captured inquiries and export them as a CSV file for follow-up.
-* **Dark, High-Contrast Studio UI:** Designed in Streamlit with custom CSS to reflect a refined luxury interior studio aesthetic.
+## 🏗️ Technical Architecture & Tech Stack
+The application runs on a modular, privacy-first local stack:
 
----
-
-## Tech Stack
-
-| Layer | Technology |
-| :--- | :--- |
-| **Frontend** | Streamlit (Custom dark theme) |
-| **Embeddings** | Hugging Face `sentence-transformers` (`all-MiniLM-L6-v2`) |
-| **Vector Database** | FAISS (`IndexFlatIP` with L2 normalization) |
-| **Lead Storage** | SQLite + Pandas |
-| **Language** | Python |
-
----
-
-## Project Structure
+- **Frontend UI:** Streamlit (Dark-themed, high-contrast web interface with session state management, sidebar lead form, and CRM dashboard tab).
+- **Vector Database:** FAISS (Facebook AI Similarity Search) using `IndexFlatIP` with L2 normalization for blazing-fast cosine similarity retrieval.
+- **Embeddings & Inference:** Hugging Face `sentence-transformers` (`all-MiniLM-L6-v2`) running completely offline to eliminate external API billing quotas and latency.
+- **Lead Storage & CRM:** SQLite + Pandas for persistent lead capture, real-time table viewing, and one-click CSV export.
 
 ```text
 duende_concierge/
-├── data/
-│   └── duende_catalog.md      # Structured studio knowledge base
-├── db/
-│   └── leads.db               # Auto-created SQLite database
-├── app.py                     # Streamlit frontend & CRM dashboard
-├── rag_engine.py              # FAISS + MiniLM retrieval engine (no LLM)
-├── database.py                # SQLite lead capture & query helpers
-├── requirements.txt           # Python dependencies
-├── .gitignore
-└── README.md
+├── .gitignore                  # Protects venv, cache, and local artifacts
+├── requirements.txt            # Pinned project Python dependencies
+├── build_index.py              # Offline script to build & save FAISS index
+├── rag_engine.py               # FAISS + all-MiniLM-L6-v2 retrieval controller (zero LLM)
+├── database.py                 # SQLite lead capture & CRM query helpers
+├── app.py                      # Main Streamlit web application & UI layout
+├── data/                       # Studio portfolio & process knowledge base
+│   └── duende_catalog.md       # Structured Markdown catalog (projects, pricing, FAQs)
+└── db/                         # Local CRM storage
+    └── leads.db                # Auto-created SQLite database for client inquiries
