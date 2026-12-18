@@ -1,6 +1,6 @@
 # 🏛️ Duende Concierge — AI Portfolio & Client Onboarding Desk
 
-An intelligent, zero-hallucination, production-grade portfolio assistant and lead qualification CRM engineered for **Duende Designs Pvt. Ltd. (Viman Nagar, Pune)** AI Internship evaluation.
+An intelligent, zero-hallucination, production-grade portfolio assistant and lead qualification CRM engineered for **Duende Designs Pvt. Ltd. 
 
 ## 🎥 Project Demo & Walkthrough
 Click the link below to watch the full walkthrough and feature demo of the application:
