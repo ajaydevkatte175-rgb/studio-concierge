@@ -1,5 +1,14 @@
 venv/
+.venv/
 __pycache__/
 *.pyc
 .env
 .DS_Store
+
+# local data created at runtime
+db/*.db
+index/
+
+# tooling caches
+.pytest_cache/
+.ruff_cache/
